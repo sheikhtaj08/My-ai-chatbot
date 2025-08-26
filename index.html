@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Chatbot</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .chat-container { width: 90%; max-width: 500px; height: 80vh; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+        .chat-box { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        .message { margin-bottom: 15px; padding: 10px; border-radius: 18px; max-width: 80%; }
+        .user-msg { background-color: #0084ff; color: white; align-self: flex-end; margin-left: auto; }
+        .bot-msg { background-color: #e4e6eb; color: #050505; align-self: flex-start; }
+        form { display: flex; padding: 10px; border-top: 1px solid #ddd; }
+        input { flex-grow: 1; border: none; padding: 10px; border-radius: 18px; background: #f0f2f5; }
+        input:focus { outline: none; }
+        button { background: #0084ff; color: white; border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; margin-left: 10px; }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <div class="chat-box" id="chatBox">
+            <div class="message bot-msg">Peace be upon you! I am your AI assistant_08. You can ask me anything.</div>
+        </div>
+        <form id="chatForm">
+            <input type="text" id="userInput" placeholder="Type your question here..." autocomplete="off">
+            <button type="submit">➤</button>
+        </form>
+    </div>
+
+    <script>
+        const chatForm = document.getElementById('chatForm');
+        const userInput = document.getElementById('userInput');
+        const chatBox = document.getElementById('chatBox');
+
+        chatForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userQuery = userInput.value.trim();
+            if (!userQuery) return;
+
+            // User ka message screen par dikhao
+            addMessage(userQuery, 'user-msg');
+            userInput.value = '';
+
+            try {
+                // Backend ko request bhejo
+                const response = await fetch('/api/smart-reply', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ userQuery: userQuery })
+                });
+
+                if (!response.ok) throw new Error('Network response was not ok');
+
+                const data = await response.json();
+                
+                // AI ka jawab screen par dikhao
+                addMessage(data.smartReply, 'bot-msg');
+
+            } catch (error) {
+                console.error('Error:', error);
+                addMessage('Sorry, something went wrong. Please try again.', 'bot-msg');
+            }
+        });
+
+        function addMessage(text, className) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', className);
+            messageDiv.textContent = text;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight; // Automatically scroll to the latest message
+        }
+    </script>
+</body>
+</html>

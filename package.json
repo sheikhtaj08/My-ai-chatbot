@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.60.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.11.0",
+    "cohere-ai": "^7.18.1",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^5.1.0",
+    "groq-sdk": "^0.30.0",
+    "mathjs": "^14.6.0",
+    "morgan": "^1.10.1",
+    "node-cache": "^5.1.2"
+  }
+}
